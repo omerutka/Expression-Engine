@@ -64,7 +64,19 @@ double evalPostfix(const vector<Token>& tokens) {
 // Main
 
 int main() {
-    string line;
+    // TEMP TEST
+    ArrayStack<int> s;
+    s.push(1);
+    s.push(5);
+    s.push(10);
+    cout << "Top: " << s.top() << endl;
+    s.pop();
+    cout << "Top after pop: " << s.top() << endl;
+    cout << "Size: " << s.size() << endl;
+    return 0;
+}
+// TEMPLATE
+/*    string line;
     getline(cin, line);
 
     vector<Token> tokens = tokenize(line);
@@ -89,4 +101,4 @@ int main() {
     }
 
     return 0;
-}
+} */
