@@ -9,3 +9,12 @@
 I implemented the ArrayStack<T> class. Also, I added push, pop, top, empty, and size
 methods. After I completed the TODOs, I tested it in main() by pushing 
 and popping integers. 
+
+### Entry 2
+
+**Date:** 2026-03-20
+
+I wrote the tokenize() function to break the input into their respective numbers, 
+operators, and parentheses. I also had an issue where two-digit numbers were being 
+split incorrectly. I fixed it by looping through consecutive digit characters.
+Tested at the end using sample expressions in main().

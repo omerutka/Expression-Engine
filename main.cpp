@@ -18,7 +18,33 @@ struct Token {
 
 vector<Token> tokenize(const string& line) {
     vector<Token> tokens;
-    // TODO
+    int i =0;
+    while (i < line.length()) {
+        char c = line[i];
+        // Skip Whitespace
+        if (isspace(c)) {
+            i++;
+            continue;
+        }
+        // Number
+        if (isdigit(c)) {
+            string num;
+            while (i < line.length() && isdigit(line[i])) {
+                num += line[i];
+                i++;
+            }
+            tokens.push_back({num});
+            continue;
+        }
+        // Operator or Parenthesis
+        if (c== '+' || c== '-' || c== '*' || c== '/' || c== ')' || c== '(') {
+            tokens.push_back({string(1, c)});
+            i++;
+            continue;
+        }
+        // Invalid
+        i++;
+    }
     return tokens;
 }
 
@@ -64,19 +90,17 @@ double evalPostfix(const vector<Token>& tokens) {
 // Main
 
 int main() {
-    // TEMP TEST
-    ArrayStack<int> s;
-    s.push(1);
-    s.push(5);
-    s.push(10);
-    cout << "Top: " << s.top() << endl;
-    s.pop();
-    cout << "Top after pop: " << s.top() << endl;
-    cout << "Size: " << s.size() << endl;
+    string line = "20 * 11 ( 15 - 8 )";
+    vector<Token> tokens = tokenize(line);
+
+    for (const auto& t : tokens) {
+        cout << "[" << t.value << "] ";
+    }
+    cout << endl;
+
     return 0;
 }
-// TEMPLATE
-/*    string line;
+    /* string line;
     getline(cin, line);
 
     vector<Token> tokens = tokenize(line);
