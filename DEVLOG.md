@@ -18,3 +18,12 @@ I wrote the tokenize() function to break the input into their respective numbers
 operators, and parentheses. I also had an issue where two-digit numbers were being 
 split incorrectly. I fixed it by looping through consecutive digit characters.
 Tested at the end using sample expressions in main().
+
+### Entry 3
+
+**Date:** 2026-03-21
+
+Today I implemented isValidPostfix() and I had an issue where expressions with not 
+enough numbers were considered valid. I fixed this by making sure at least two numbers 
+are present before applying an operator. Tested in main() with multiple valid and invalid 
+postfix expressions in order to check my work.

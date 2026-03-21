@@ -62,8 +62,26 @@ int precedence(const string& op) {
 // Detection
 
 bool isValidPostfix(const vector<Token>& tokens) {
-    // TODO
-    return false;
+    int count = 0;
+
+    for (const auto& t : tokens) {
+        string val = t.value;
+        // number
+        if (isdigit(val[0])) {
+            count++;
+        }
+        // Operator
+        else if (isOperator(val)) {
+            if (count < 2) return false;
+            count--;
+        }
+        else {
+
+            // Invalid
+            return false;
+        }
+    }
+    return count == 1;
 }
 
 bool isValidInfix(const vector<Token>& tokens) {
@@ -90,14 +108,19 @@ double evalPostfix(const vector<Token>& tokens) {
 // Main
 
 int main() {
-    string line = "20 * 11 ( 15 - 8 )";
-    vector<Token> tokens = tokenize(line);
-
-    for (const auto& t : tokens) {
-        cout << "[" << t.value << "] ";
+    // TEMP TEST
+    vector<string> tests = {
+        "1 2 +",
+        "1 2 + 3 /",
+        "1 +",
+        "* 1 2",
+        "1 2"
+    };
+    for (const auto& line : tests) {
+        auto tokens = tokenize(line);
+        cout << line << " | "
+             << (isValidPostfix(tokens) ? "VALID" : "INVALID") << endl;
     }
-    cout << endl;
-
     return 0;
 }
     /* string line;
