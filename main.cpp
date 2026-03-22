@@ -101,28 +101,46 @@ vector<Token> infixToPostfix(const vector<Token>& tokens) {
 
 double evalPostfix(const vector<Token>& tokens) {
     ArrayStack<double> stack;
-    // TODO
-    return 0.0;
+
+    for (const auto& t : tokens) {
+        string val = t.value;
+        if (isdigit(val[0])) {
+            stack.push(stod(val));
+        }
+        else if (isOperator(val)) {
+            double y = stack.top(); stack.pop();
+            double x = stack.top(); stack.pop();
+            double result = 0.0;
+
+            if (val == "+") result = x + y;
+            else if (val == "-") result = x - y;
+            else if (val == "*") result = x * y;
+            else if (val == "/") result = x / y;
+            stack.push(result);
+        }
+    }
+    return stack.top();
 }
 
 // Main
 
 int main() {
     // TEMP TEST
-    vector<string> tests = {
-        "1 2 +",
-        "1 2 + 3 /",
-        "1 +",
-        "* 1 2",
-        "1 2"
-    };
-    for (const auto& line : tests) {
-        auto tokens = tokenize(line);
-        cout << line << " | "
-             << (isValidPostfix(tokens) ? "VALID" : "INVALID") << endl;
+        vector<string> tests = {
+            "1 7 +",
+            "5 2 -",
+            "2 1 * 9 +",
+            "20 2 /",
+            "14 1 4 + 4 * + 3 -"
+        };
+        for (const auto& line : tests) {
+            auto tokens = tokenize(line);
+            if (isValidPostfix(tokens)) {
+                cout << line << " = " << evalPostfix(tokens) << endl;
+            }
+        }
+        return 0;
     }
-    return 0;
-}
     /* string line;
     getline(cin, line);
 

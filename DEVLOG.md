@@ -27,3 +27,11 @@ Today I implemented isValidPostfix() and I had an issue where expressions with n
 enough numbers were considered valid. I fixed this by making sure at least two numbers 
 are present before applying an operator. Tested in main() with multiple valid and invalid 
 postfix expressions in order to check my work.
+
+### Entry 4
+
+**Date:** 2026-03-22
+
+Today I implemented evalPostfix() using the ArrayStack for the postfix expressions. I initially 
+forgot use stod() to convert string tokens to numeric values, which caused the calculations
+to be incorrect. Tested this in main().
