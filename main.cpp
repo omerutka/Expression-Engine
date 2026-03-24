@@ -55,7 +55,8 @@ bool isOperator(const string& s) {
 }
 
 int precedence(const string& op) {
-    // TODO
+    if (op == "+" || op == "-") return 1;
+    if (op == "*" || op == "/") return 2;
     return 0;
 }
 
@@ -85,8 +86,37 @@ bool isValidPostfix(const vector<Token>& tokens) {
 }
 
 bool isValidInfix(const vector<Token>& tokens) {
-    // TODO
-    return false;
+    ArrayStack<string> stack;
+    bool expectOperand = true;
+    for (const auto& t : tokens) {
+        string val = t.value;
+        // Numbers
+        if (isdigit(val[0])) {
+            if (!expectOperand) return false;
+            expectOperand = false;
+        }
+        // Opening parenthesis
+        else if (val == "(") {
+            if (!expectOperand) return false;
+            stack.push(val);
+        }
+        // Closing parenthesis
+        else if (val == ")") {
+            if (expectOperand) return false;
+            if (stack.empty()) return false;
+            stack.pop();
+        }
+        // Operator
+        else if (isOperator(val)) {
+            if (expectOperand) return false;
+            expectOperand = true;
+        }
+        // Invalid
+        else {
+            return false;
+        }
+    }
+    return !expectOperand && stack.empty();
 }
 
 // Conversion
@@ -126,21 +156,19 @@ double evalPostfix(const vector<Token>& tokens) {
 
 int main() {
     // TEMP TEST
-        vector<string> tests = {
-            "1 7 +",
-            "5 2 -",
-            "2 1 * 9 +",
-            "20 2 /",
-            "14 1 4 + 4 * + 3 -"
-        };
-        for (const auto& line : tests) {
-            auto tokens = tokenize(line);
-            if (isValidPostfix(tokens)) {
-                cout << line << " = " << evalPostfix(tokens) << endl;
-            }
-        }
-        return 0;
+    vector<string> tests = {
+        "10 + 7",
+        "( 6 + 4 ) / 5",
+        "2 +",
+        "* 1 2"
+    };
+    for (const auto& line : tests) {
+        auto tokens = tokenize(line);
+        cout << line << " | "
+             << (isValidInfix(tokens) ? "VALID" : "INVALID") << endl;
     }
+    return 0;
+}
     /* string line;
     getline(cin, line);
 

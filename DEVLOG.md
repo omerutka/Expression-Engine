@@ -35,3 +35,13 @@ postfix expressions in order to check my work.
 Today I implemented evalPostfix() using the ArrayStack for the postfix expressions. I initially 
 forgot use stod() to convert string tokens to numeric values, which caused the calculations
 to be incorrect. Tested this in main().
+
+### Entry 5
+
+**Date:** 2026-03-23
+
+Today I implemented precedence() and isValidInfix() for standard expressions. I focused on 
+the approach of tracking whether the parser is expecting an operand or operator at each 
+step. This made the logic simpler and easier to think about for me. Also, I added parenthesis 
+tracking using the ArrayStack in order to make sure the expressions are balanced. Tested a 
+few valid and invalid infix expressions in main() to check my work.
