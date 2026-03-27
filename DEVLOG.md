@@ -45,3 +45,14 @@ the approach of tracking whether the parser is expecting an operand or operator 
 step. This made the logic simpler and easier to think about for me. Also, I added parenthesis 
 tracking using the ArrayStack in order to make sure the expressions are balanced. Tested a 
 few valid and invalid infix expressions in main() to check my work.
+
+### Entry 6
+
+**Date:** 2026-03-26
+
+I have been working on infixToPostfix() using the Shunting-Yard algorithm. I  used a stack-based approach, 
+focusing on handling operator precedence and making sure that operators with higher or equal
+precedence are processed before pushing new ones onto the stack. I also implemented proper 
+handling of parentheses by pushing "(" onto the stack and resolving enclosed expressions when
+")" shows up. Tested with multiple expressions including parentheses, division, and mixed precedence 
+to verify correct postfix ordering.

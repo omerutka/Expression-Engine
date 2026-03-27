@@ -123,7 +123,42 @@ bool isValidInfix(const vector<Token>& tokens) {
 
 vector<Token> infixToPostfix(const vector<Token>& tokens) {
     vector<Token> output;
-    // TODO
+    ArrayStack<string> stack;
+
+    for (const auto& t : tokens) {
+        string val = t.value;
+        // Numbers
+        if (isdigit(val[0])) {
+            output.push_back(t);
+        }
+        // (
+        else if (val == "(") {
+            stack.push(val);
+        }
+        // )
+        else if (val == ")") {
+            while (!stack.empty() && stack.top() != "(") {
+                output.push_back({stack.top()});
+                stack.pop();
+            }
+            stack.pop();
+        }
+        // Operator
+        else if (isOperator(val)) {
+            while (!stack.empty() &&
+                   isOperator(stack.top()) &&
+                   precedence(stack.top()) >= precedence(val)) {
+                output.push_back({stack.top()});
+                stack.pop();
+                   }
+            stack.push(val);
+        }
+    }
+    // Pop the remaining operators
+    while (!stack.empty()) {
+        output.push_back({stack.top()});
+        stack.pop();
+    }
     return output;
 }
 
@@ -157,15 +192,24 @@ double evalPostfix(const vector<Token>& tokens) {
 int main() {
     // TEMP TEST
     vector<string> tests = {
-        "10 + 7",
-        "( 6 + 4 ) / 5",
-        "2 +",
-        "* 1 2"
+        "1 + 2 * 3",
+        "( 1 + 2 ) * 9",
+        "4 / 2 / 2",
+        "9 + 10 * 1 - 2",
+        "3 + + 4"
     };
     for (const auto& line : tests) {
         auto tokens = tokenize(line);
-        cout << line << " | "
-             << (isValidInfix(tokens) ? "VALID" : "INVALID") << endl;
+        if (isValidInfix(tokens)) {
+            cout << line << " |||||||| ";
+            auto postfix = infixToPostfix(tokens);
+            for (const auto& t : postfix) {
+                cout << t.value << " ";
+            }
+            cout << endl;
+        } else {
+            cout << line << " |||||||| INVALID" << endl;
+        }
     }
     return 0;
 }
