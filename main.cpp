@@ -190,30 +190,7 @@ double evalPostfix(const vector<Token>& tokens) {
 // Main
 
 int main() {
-    // TEMP TEST
-    vector<string> tests = {
-        "1 + 2 * 3",
-        "( 1 + 2 ) * 9",
-        "4 / 2 / 2",
-        "9 + 10 * 1 - 2",
-        "3 + + 4"
-    };
-    for (const auto& line : tests) {
-        auto tokens = tokenize(line);
-        if (isValidInfix(tokens)) {
-            cout << line << " |||||||| ";
-            auto postfix = infixToPostfix(tokens);
-            for (const auto& t : postfix) {
-                cout << t.value << " ";
-            }
-            cout << endl;
-        } else {
-            cout << line << " |||||||| INVALID" << endl;
-        }
-    }
-    return 0;
-}
-    /* string line;
+    string line;
     getline(cin, line);
 
     vector<Token> tokens = tokenize(line);
@@ -238,4 +215,4 @@ int main() {
     }
 
     return 0;
-} */
+}
